@@ -110,11 +110,15 @@ Yes. Delta Electric fabricates control panels to suit the application, with a gu
 
 ### Do you do PLC programming?
 
-Yes. Delta Electric programs PLCs for control panels and machines. Tell us the PLC make and model, and what the machine needs to do. See PLC programming.
+Yes. Delta Electric programs Siemens, Allen-Bradley, Mitsubishi and Delta Electronics PLCs for control panels and machines. Tell us the PLC make and model, and what the machine needs to do. See PLC programming.
 
 ### Do you repair and manufacture PCBs?
 
-Yes. Delta Electric does both PCB repair and PCB manufacturing. It also repairs and programs ICs and microcontrollers.
+Yes. Delta Electric does both PCB repair and PCB manufacturing. Send the board or its details for a price.
+
+### Which microcontrollers do you program?
+
+Delta Electric programs PIC, AVR (ATmega) and STM32 microcontrollers. It also programs ICs, and repairs ICs and microcontrollers. See IC and microcontroller programming.
 
 ### Which products and brands do you supply?
 
