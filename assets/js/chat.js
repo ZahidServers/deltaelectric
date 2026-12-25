@@ -81,6 +81,7 @@ const WHATSAPP = '919820629644';
 
   const fixed = [
     [/^\s*(hi|hello|hey|salaam|salam|namaste|good (morning|afternoon|evening))\b[\s!.]*$/i, () => say('Hello. Tell me the part, model number or repair you need.')],
+    [/\b(clients?|customers?|worked (with|for)|work (with|for))\b(?!\s+(care|support|service))/i, () => say('Our clients include HAL Offshore, MSC, Milaha and Evergreen.', [page('Our clients', 'index.html#clients')])],
     [/\b(where|address|location|located|city)\b/i, () => say('We are in Mumbai, Maharashtra. Call us for directions.', reach)],
     [/\b(hours|timings?|open|closed|sunday)\b/i, () => say('I do not have our working hours here. Please call to check.', reach)],
     [/\b(phone|call|contact|whatsapp|e-?mail|number|talk|speak)\b(?!.*\b(model|part|serial)\b)/i, () => say('You can reach us here:', reach)],

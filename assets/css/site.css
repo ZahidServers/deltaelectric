@@ -136,7 +136,8 @@ header.masthead .slide .intro-heading{font-size:clamp(36px,6.4vw,78px);line-heig
 @media(min-width:768px){.timeline::after{left:50%}.timeline>li a.timeline-image{font-size:18px}.timeline>li{margin-bottom:60px}}
 
 .team-member{margin-bottom:30px}.team-member img{object-fit:cover;box-shadow:0 6px 22px #21252926;transition:border-color .3s,transform .4s}.team-member:hover img{border-color:var(--yellow);transform:scale(1.03)}.team-member h3{font-size:24px;margin:22px 0 0}
-.clients .row>div{padding:16px 24px}.clients img{max-height:74px;width:auto}
+.clients ul{margin-bottom:0}.clients li{padding:16px 24px;text-align:center}.clients img{height:74px;width:100%;object-fit:contain}
+.clients a{display:block;color:var(--ink);font:700 17px/1.3 Cabin,sans-serif}.clients a span{display:block;margin-top:16px}.clients a:hover span,.clients a:focus-visible span{text-decoration:underline}
 
 /* contact */
 section#contact{background-image:url(../img/map-image.webp)}
