@@ -121,8 +121,7 @@
   // Clients: two rows drifting in opposite directions; they stop under the pointer
   const lanes = document.querySelector('.lanes');
   if (lanes && canMove) {
-    const first = $('ul', lanes), base = [...first.children];
-    const second = first.cloneNode(false);
+    const rows = $$('ul', lanes).map(row => ({ row, base: [...row.children] }));
     const copy = li => {
       const c = li.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
@@ -131,16 +130,13 @@
       return c;
     };
     lanes.classList.add('moving');
-    second.setAttribute('aria-hidden', 'true');
-    second.append(...[...base.slice(2), ...base.slice(0, 2)].map(copy));
-    lanes.append(second);
     let loops = [], seen = false, held = false;
     const drive = () => loops.forEach(l => seen && !held ? l.play() : l.pause());
     const build = () => {
       loops.forEach(l => l.pause());
-      loops = [first, second].map((row, i) => {
+      loops = rows.map(({ row, base }, i) => {
         [...row.children].slice(base.length).forEach(c => c.remove());
-        const width = base.length * base[0].getBoundingClientRect().width, set = [...row.children];
+        const width = base.length * base[0].getBoundingClientRect().width, set = base;
         for (let n = Math.ceil(lanes.clientWidth / width); n > 0; n--) row.append(...set.map(copy));
         return anime({ targets: row, translateX: i ? [-width, 0] : [0, -width], duration: width * 27, easing: 'linear', loop: true, autoplay: false });
       });

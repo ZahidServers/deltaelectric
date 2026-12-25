@@ -188,7 +188,12 @@ ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:n
 .lanes.moving a:hover,.lanes.moving a:focus-visible{border-color:var(--yellow)}
 .lanes.moving a:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .lanes.moving span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:767px){.clients .lanes.moving{gap:12px}.lanes.moving li{padding-right:12px}.lanes.moving a{width:164px;height:92px;padding:14px 18px}}
+.lanes.moving img{height:100%;min-height:0;max-height:70px}
+.lanes.moving a.cap{grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:14px 12px}
+.lanes.moving a.cap span{position:static;width:auto;height:auto;clip-path:none;margin:0;font-size:13px;white-space:nowrap}
+.lanes.moving a.fill{background:#0a5a66;border-color:#0a5a66}
+.clients a.fill img{background:#0a5a66}
+@media(max-width:767px){.clients .lanes.moving{gap:12px}.lanes.moving li{padding-right:12px}.lanes.moving a{width:172px;height:96px;padding:14px 18px}.lanes.moving a.cap{padding:10px 6px}.lanes.moving a.cap span{font-size:11.5px}}
 
 /* common questions */
 .faq{max-width:860px;margin:0 auto}
