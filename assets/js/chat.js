@@ -69,7 +69,7 @@ const WHATSAPP = '919820629644';
 
   // Services, products and common questions are read from the site's own pages, so answers always match them
   let site;
-  const load = () => site ??= Promise.all(['index.html', 'retail.html', 'repair.html', 'manufacture.html'].map(async file => {
+  const load = () => site ??= Promise.all(['', 'retail', 'repair', 'manufacture'].map(async file => {
     const res = await fetch(root + file);
     if (!res.ok) throw new Error(file);
     return [file, new DOMParser().parseFromString(await res.text(), 'text/html')];
@@ -133,7 +133,7 @@ const WHATSAPP = '919820629644';
     const item = want.filter(w => !fixing.test(w));
     if (item.length) want = item;
     if (!want.length) return [];
-    const list = fixing.test(q) ? cards.filter(c => c.file === 'repair.html') : cards;
+    const list = fixing.test(q) ? cards.filter(c => c.file === 'repair') : cards;
     const hit = (text, w) => { const x = words(text); return x.includes(w) ? 1 : w.length > 3 && x.some(v => v.startsWith(w)) ? .75 : 0; };
     return list.map(c => {
       let s = 0, all = true, named = true;
@@ -143,15 +143,15 @@ const WHATSAPP = '919820629644';
       }
       s += (all ? 2 : 0) + (named ? 4 : 0);
       if (s && fixing.test(q)) s += 4;
-      if (s && making.test(q) && c.file === 'manufacture.html') s += 4;
+      if (s && making.test(q) && c.file === 'manufacture') s += 4;
       return { c, s };
     }).filter(x => x.s > 1).sort((a, b) => b.s - a.s).filter((x, i, a) => x.s >= a[0].s / 2).slice(0, 4).map(x => x.c);
   }
 
   // Ready answers
   const L = {
-    repair: page('Repair services', 'repair.html'), make: page('Manufacturing and programming', 'manufacture.html'),
-    parts: page('Products and prices', 'retail.html'), about: page('About us', 'index.html#about'), form: page('Contact form', 'index.html#contact')
+    repair: page('Repair services', 'repair'), make: page('Manufacturing and programming', 'manufacture'),
+    parts: page('Products and prices', 'retail'), about: page('About us', '#about'), form: page('Contact form', '#contact')
   };
   const waAsk = q => WHATSAPP ? [{ text: 'Send this question on WhatsApp', href: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hello Delta Electric, ' + q) }, phoneLink] : reach;
   const faq = async (re, next, extra = []) => {
@@ -159,13 +159,13 @@ const WHATSAPP = '919820629644';
     say(f.a, [...f.links, ...extra], next);
   };
   const terms = [
-    [/^(avr|automatic voltage regulator|voltage regulator)$/, 'An AVR, or automatic voltage regulator, keeps a generator\'s output voltage steady when the load changes. We repair, make and supply them.', [page('AVR repair', 'repair.html#avr-repair'), page('AVRs and prices', 'retail.html?type=voltage-regulators-avr')]],
-    [/^(plc|programmable logic controller)$/, 'A PLC, or programmable logic controller, is a small industrial computer that controls a machine or panel. We program them.', [page('PLC programming', 'manufacture.html#plc-programming')]],
-    [/^(pcb|printed circuit board)$/, 'A PCB, or printed circuit board, holds and connects the parts of an electronic circuit. We repair and manufacture them.', [page('PCB repair', 'repair.html#pcb-repair'), page('PCB manufacturing', 'manufacture.html#pcb-manufacturing')]],
-    [/^(microcontroller|mcu)$/, 'A microcontroller is a small computer on one chip that runs an electronic device. We program and repair them.', [page('Microcontroller programming', 'manufacture.html#ic-and-microcontroller-programming')]],
-    [/^(acb|air circuit breaker|mccb|circuit breaker)$/, 'A circuit breaker cuts the power when there is an overload or short circuit. ACBs are used for large currents and MCCBs for smaller ones.', [page('Circuit breakers', 'retail.html?type=circuit-breakers')]],
-    [/^((motor )?rewinding|motor winding)$/, 'Rewinding replaces the burnt or worn copper windings inside a motor or alternator, so the machine can be used again.', [page('Motor rewinding', 'repair.html#motor-rewinding')]],
-    [/^(retro ?fitting|retrofit)$/, 'Retrofitting means fitting newer parts into existing electrical equipment instead of replacing all of it.', [page('Retro fitting', 'repair.html#retro-fitting')]]
+    [/^(avr|automatic voltage regulator|voltage regulator)$/, 'An AVR, or automatic voltage regulator, keeps a generator\'s output voltage steady when the load changes. We repair, make and supply them.', [page('AVR repair', 'repair#avr-repair'), page('AVRs and prices', 'retail?type=voltage-regulators-avr')]],
+    [/^(plc|programmable logic controller)$/, 'A PLC, or programmable logic controller, is a small industrial computer that controls a machine or panel. We program them.', [page('PLC programming', 'manufacture#plc-programming')]],
+    [/^(pcb|printed circuit board)$/, 'A PCB, or printed circuit board, holds and connects the parts of an electronic circuit. We repair and manufacture them.', [page('PCB repair', 'repair#pcb-repair'), page('PCB manufacturing', 'manufacture#pcb-manufacturing')]],
+    [/^(microcontroller|mcu)$/, 'A microcontroller is a small computer on one chip that runs an electronic device. We program and repair them.', [page('Microcontroller programming', 'manufacture#ic-and-microcontroller-programming')]],
+    [/^(acb|air circuit breaker|mccb|circuit breaker)$/, 'A circuit breaker cuts the power when there is an overload or short circuit. ACBs are used for large currents and MCCBs for smaller ones.', [page('Circuit breakers', 'retail?type=circuit-breakers')]],
+    [/^((motor )?rewinding|motor winding)$/, 'Rewinding replaces the burnt or worn copper windings inside a motor or alternator, so the machine can be used again.', [page('Motor rewinding', 'repair#motor-rewinding')]],
+    [/^(retro ?fitting|retrofit)$/, 'Retrofitting means fitting newer parts into existing electrical equipment instead of replacing all of it.', [page('Retro fitting', 'repair#retro-fitting')]]
   ];
 
   const intents = [
@@ -185,8 +185,8 @@ const WHATSAPP = '919820629644';
     [/\bwhat (all |things )?(do|can) you (repair|fix|rewind|service)\b|^(show |your |all )*repairs?( services?| work)?$/, () => faq(/can Delta Electric repair/i, ['Repair a motor', 'AVR repair', 'PCB repair', 'Control panel repair'])],
     [/\bwhat (all )?(do|can) you (make|manufacture|build|program|fabricate)\b|^(your |show )*manufacturing( services?)?$|^programming( services?)?$/, () => say('We build control panels, AVRs and PCBs, and wire machines and panels. We also program PLCs, ICs and microcontrollers.', [L.make], ['PLC programming', 'PCB manufacturing', 'Custom control panel', 'IC programming'])],
     [/\bwhat (exactly )?(do|does|is|are) (you|your|delta|this|the)( (electric|company|business|firm|team|work|service|services|people|guys|all))*( (do|doing|offer|provide|deal|into|about|specialise|specialize))?( (in|with|here))?$|^(about|about (you|us|delta|delta electric|(your|the|this) (company|business)))$|^((your|all|show|list|which|what|the) )*services?( (do|you|offer|provide|have|are|there|list))*$|\b(kya|what) (kaam|karte)\b|\bkaam what\b/, () => faq(/What does Delta Electric do/i, ['Repair services', 'Manufacturing', 'Products', 'Who are your clients?'], [L.repair, L.make, L.parts])],
-    [/\bwhy (should i |should we )?(choose|pick|trust|you|delta)\b|\b(are you (good|trusted|reliable|genuine)|reviews?|testimonials?)\b/, () => say('We have worked from Mumbai since 2010 for ships and industry, and control panels come with a guarantee of performance. Our clients include HAL Offshore, Maersk, MSC and CMA CGM.', [page('Our clients', 'index.html#clients'), L.about], ['Who are your clients?', 'What do you do?', 'Contact'])],
-    [/\b(clients?|customers?|worked (with|for)|work (with|for))\b(?! (care|support|service))/, () => faq(/Which companies/i, ['What do you do?', 'How long in business?', 'Contact'], [page('Our clients', 'index.html#clients')])],
+    [/\bwhy (should i |should we )?(choose|pick|trust|you|delta)\b|\b(are you (good|trusted|reliable|genuine)|reviews?|testimonials?)\b/, () => say('We have worked from Mumbai since 2010 for ships and industry, and control panels come with a guarantee of performance. Our clients include HAL Offshore, Maersk, MSC and CMA CGM.', [page('Our clients', '#clients'), L.about], ['Who are your clients?', 'What do you do?', 'Contact'])],
+    [/\b(clients?|customers?|worked (with|for)|work (with|for))\b(?! (care|support|service))/, () => faq(/Which companies/i, ['What do you do?', 'How long in business?', 'Contact'], [page('Our clients', '#clients')])],
     [/\b(owner|founder|ceo|boss|director|your team|experience|since when|how (old|long).*(business|company|you been|working)|how old|started|established|history)\b/, () => faq(/been in business/i, ['Who are your clients?', 'What do you do?', 'Contact'], [L.about])],
     [/\bwho (made|built|designed|developed|created) (you|this)|\bwebaon\b/, () => say('This website and chat were made by Webaon.', [{ text: 'Webaon', href: 'https://webaon.com/' }])],
 
@@ -202,17 +202,17 @@ const WHATSAPP = '919820629644';
     [/\b(complain\w*|feedback)\b/, () => say('I am sorry to hear that. Please contact the team directly so they can look into it.', reach)],
     [/\b(human|agent|representative|real person|someone|sales team|contact|phone|call|whats ?app|e ?mail|mobile|talk|speak|reach you)\b|\b(your|phone|contact|mobile) number\b|^number$/, () => say('You can reach us here. The contact form also opens in WhatsApp.', [...reach, L.form])],
 
-    [/\b(photos?|pictures?|pics|images?|gallery|portfolio|samples?|previous work|past work)\b/, () => say('You can see samples of our work here. Open any card for details.', [page('Portfolio', 'index.html#portfolio'), L.repair, L.make])],
+    [/\b(photos?|pictures?|pics|images?|gallery|portfolio|samples?|previous work|past work)\b/, () => say('You can see samples of our work here. Open any card for details.', [page('Portfolio', '#portfolio'), L.repair, L.make])],
 
     // Named makes
     [/\b(plcs?|allen ?bradley|mitsubishi|ladder logic)\b/, q => fixing.test(q) && !/program/.test(q)
-      ? say('We program PLCs and repair control panels, control cards and PCBs. Send us the PLC make, model and fault to check the repair.', [page('PLC programming', 'manufacture.html#plc-programming'), ...reach])
-      : say('Yes, we program Siemens, Allen-Bradley, Mitsubishi and Delta Electronics PLCs. Please send the make and model.', [page('PLC programming', 'manufacture.html#plc-programming'), ...reach], ['IC programming', 'Custom control panel', 'How do I get a price?', 'Contact'])],
-    [/\b(stm32\w*|atmega\w*|pic\d+\w*|(pic|avr) (chips?|ics?|micro\w*|program\w*))\b|^pic$|\bprogram\w* (a )?pic\b/, () => say('Yes, we program PIC, AVR (ATmega) and STM32 microcontrollers. Please send the chip number.', [page('IC and microcontroller programming', 'manufacture.html#ic-and-microcontroller-programming'), ...reach])]
+      ? say('We program PLCs and repair control panels, control cards and PCBs. Send us the PLC make, model and fault to check the repair.', [page('PLC programming', 'manufacture#plc-programming'), ...reach])
+      : say('Yes, we program Siemens, Allen-Bradley, Mitsubishi and Delta Electronics PLCs. Please send the make and model.', [page('PLC programming', 'manufacture#plc-programming'), ...reach], ['IC programming', 'Custom control panel', 'How do I get a price?', 'Contact'])],
+    [/\b(stm32\w*|atmega\w*|pic\d+\w*|(pic|avr) (chips?|ics?|micro\w*|program\w*))\b|^pic$|\bprogram\w* (a )?pic\b/, () => say('Yes, we program PIC, AVR (ATmega) and STM32 microcontrollers. Please send the chip number.', [page('IC and microcontroller programming', 'manufacture#ic-and-microcontroller-programming'), ...reach])]
   ];
 
   let last = [];
-  const list = cards => cards.map(c => page(c.name + (c.price ? ', ' + c.price.toLowerCase() : ', ' + (c.file === 'repair.html' ? 'repair service' : 'made to order')), c.href));
+  const list = cards => cards.map(c => page(c.name + (c.price ? ', ' + c.price.toLowerCase() : ', ' + (c.file === 'repair' ? 'repair service' : 'made to order')), c.href));
 
   async function reply(q) {
     const t = tidy(q);

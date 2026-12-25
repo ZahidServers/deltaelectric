@@ -54,7 +54,7 @@ if (form) form.addEventListener('submit', e => {
   $('#sent').textContent = 'WhatsApp should now be open with your message. Press send there to reach us. If it did not open, call 080 4808 7518.';
 });
 
-// Popups. Each has its own address, such as retail.html#bilge-alarm
+// Popups. Each has its own address, such as /retail#bilge-alarm
 const cards = $$('.portfolio-item');
 const setHash = id => history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
 function openCard(card, way = 0) {
@@ -119,3 +119,6 @@ if (search) {
 }
 openFromHash();
 addEventListener('hashchange', openFromHash);
+
+// Going to the top of the home page leaves a plain / in the address bar
+addEventListener('hashchange', () => { if (location.hash === '#page-top') history.replaceState(null, '', location.pathname + location.search); });
