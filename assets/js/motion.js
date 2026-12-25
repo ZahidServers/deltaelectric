@@ -217,4 +217,35 @@
     reveal($$('.faq details'), { translateY: [30, 0] }, { gap: 70, per: 7 });
     reveal($$('#contact .form-group, #contact .btn-xl, #contact .form-note'), { translateY: [34, 0] }, { gap: 80, per: 6 });
   }
+
+  // Ring that trails a real mouse or trackpad, on any device; touch and pen never show it
+  if (canMove) {
+    const ring = document.createElement('div');
+    ring.className = 'ring';
+    ring.setAttribute('aria-hidden', 'true');
+    let x = 0, y = 0, tx = 0, ty = 0, frame = 0, then = 0;
+    const step = now => {
+      const pull = 1 - Math.pow(.82, Math.min(now - then, 50) / 16.7);
+      then = now;
+      x += (tx - x) * pull; y += (ty - y) * pull;
+      const there = Math.abs(tx - x) + Math.abs(ty - y) < .2;
+      ring.style.transform = `translate3d(${x}px,${y}px,0)`;
+      frame = there ? 0 : requestAnimationFrame(step);
+    };
+    const hide = () => ring.classList.remove('on');
+    addEventListener('pointermove', e => {
+      // Typing fields and open popups go without the ring
+      const on = e.target instanceof Element ? e.target : document.body;
+      if (e.pointerType !== 'mouse' || on.closest('input, textarea, dialog')) return hide();
+      if (!ring.isConnected) document.body.append(ring);
+      tx = e.clientX; ty = e.clientY;
+      if (!ring.classList.contains('on')) { x = tx; y = ty; ring.classList.add('on'); }
+      ring.classList.toggle('link', Boolean(on.closest('a[href], button, summary, select, label[for]')));
+      if (!frame) { then = performance.now(); frame = requestAnimationFrame(step); }
+    }, { passive: true });
+    addEventListener('pointerdown', e => e.pointerType === 'mouse' ? ring.classList.add('down') : hide(), { passive: true });
+    for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => ring.classList.remove('down'), { passive: true });
+    document.documentElement.addEventListener('mouseleave', hide);
+    addEventListener('blur', hide);
+  }
 }

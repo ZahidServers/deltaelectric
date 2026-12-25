@@ -218,3 +218,30 @@ ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:n
 .lanes.moving a:hover img{filter:invert(1) grayscale(1) brightness(4) contrast(1.3);mix-blend-mode:screen}
 .lanes.moving a.fill:hover img{background:none;filter:grayscale(1) contrast(3)}
 }
+
+/* Mouse and scrollbar in the Delta colours. Cursors apply wherever a mouse is connected, tablets included; touch never shows them.
+   Each cursor is given twice: a plain PNG every browser reads, then a sharper pair for high-density screens. */
+@media(any-hover:hover) and (any-pointer:fine){
+html,body,.popup{cursor:url(../img/cursor/arrow.png) 3 3,auto;cursor:-webkit-image-set(url(../img/cursor/arrow.png) 1x,url(../img/cursor/arrow@2x.png) 2x) 3 3,auto;cursor:image-set(url(../img/cursor/arrow.png) 1x,url(../img/cursor/arrow@2x.png) 2x) 3 3,auto}
+p,.log>div,input,textarea{cursor:url(../img/cursor/text.png) 16 16,text;cursor:-webkit-image-set(url(../img/cursor/text.png) 1x,url(../img/cursor/text@2x.png) 2x) 16 16,text;cursor:image-set(url(../img/cursor/text.png) 1x,url(../img/cursor/text@2x.png) 2x) 16 16,text}
+a[href],button,summary,select,label[for],[role=button]{cursor:url(../img/cursor/link.png) 3 3,pointer!important;cursor:-webkit-image-set(url(../img/cursor/link.png) 1x,url(../img/cursor/link@2x.png) 2x) 3 3,pointer!important;cursor:image-set(url(../img/cursor/link.png) 1x,url(../img/cursor/link@2x.png) 2x) 3 3,pointer!important}
+a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
+:disabled,[aria-disabled=true]{cursor:url(../img/cursor/no.png) 16 16,not-allowed!important;cursor:-webkit-image-set(url(../img/cursor/no.png) 1x,url(../img/cursor/no@2x.png) 2x) 16 16,not-allowed!important;cursor:image-set(url(../img/cursor/no.png) 1x,url(../img/cursor/no@2x.png) 2x) 16 16,not-allowed!important}
+}
+.ring{position:fixed;top:0;left:0;z-index:2000;width:38px;height:38px;margin:-19px 0 0 -19px;pointer-events:none;opacity:0;transition:opacity .25s}
+.ring::after{content:"";position:absolute;inset:0;border:2px solid var(--orange);border-radius:50%;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .3s}
+.ring.on{opacity:1}.ring.link::after{transform:scale(1.55);background:#fed13633}.ring.down::after{transform:scale(.75)}
+@media(hover:hover) and (pointer:fine){
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:var(--ink)}
+::-webkit-scrollbar-thumb{min-height:48px;background:var(--yellow);border:3px solid var(--ink);border-radius:8px}
+::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background:var(--orange)}
+.popup::-webkit-scrollbar,.log::-webkit-scrollbar{width:10px}
+.popup::-webkit-scrollbar-track,.log::-webkit-scrollbar-track{background:#e9ecef}
+.popup::-webkit-scrollbar-thumb,.log::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid #e9ecef}
+.popup::-webkit-scrollbar-thumb:hover,.log::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+/* Firefox */
+@supports (-moz-appearance:none){html{scrollbar-color:var(--yellow) var(--ink)}.popup,.log{scrollbar-color:var(--ink) #e9ecef;scrollbar-width:thin}}
+}
+.strip::-webkit-scrollbar,.asks::-webkit-scrollbar{display:none}
+@media print{.ring{display:none}}
