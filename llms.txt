@@ -1,6 +1,6 @@
 # Delta Electric
 
-> Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order, programs PLCs and supplies electrical spares for ships and industry.
+> Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs, control cards and PCBs, builds control panels, manufactures PCBs, programs PLCs, ICs and microcontrollers, and supplies electrical spares for ships and industry.
 
 - In business since: 2010
 - Location: Mumbai, Maharashtra, India
@@ -14,6 +14,8 @@
 - [Motor and alternator rewinding](https://delta-electric.in/repair.html#motor-rewinding)
 - [AVR repair](https://delta-electric.in/repair.html#avr-repair)
 - [Control card repair](https://delta-electric.in/repair.html#control-card-repair)
+- [PCB repair](https://delta-electric.in/repair.html#pcb-repair)
+- [IC and microcontroller repair](https://delta-electric.in/repair.html#ic-and-microcontroller-repair)
 - [Control panel repair](https://delta-electric.in/repair.html#control-panel-repair)
 - [Retrofitting of electrical equipment](https://delta-electric.in/repair.html#retro-fitting)
 
@@ -21,6 +23,8 @@
 
 - [Fabricated control panels](https://delta-electric.in/manufacture.html#fabricated-control-panels)
 - [PLC programming](https://delta-electric.in/manufacture.html#plc-programming)
+- [PCB manufacturing](https://delta-electric.in/manufacture.html#pcb-manufacturing)
+- [IC and microcontroller programming](https://delta-electric.in/manufacture.html#ic-and-microcontroller-programming)
 - [Generator control panels](https://delta-electric.in/manufacture.html#generator-control-panels)
 - [Shaft generator converter panels](https://delta-electric.in/manufacture.html#shaft-generator-panels)
 - [Customised AVRs](https://delta-electric.in/manufacture.html#customised-avrs)
@@ -90,7 +94,7 @@ Prices are approximate. Contact Delta Electric for the latest price.
 
 ### What does Delta Electric do?
 
-Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order, programs PLCs and supplies electrical spares for ships and industry.
+Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs, control cards and PCBs, builds control panels, manufactures PCBs, programs PLCs, ICs and microcontrollers, and supplies electrical spares for ships and industry.
 
 ### Which companies does Delta Electric work for?
 
@@ -107,6 +111,10 @@ Yes. Delta Electric fabricates control panels to suit the application, with a gu
 ### Do you do PLC programming?
 
 Yes. Delta Electric programs PLCs for control panels and machines. Tell us the PLC make and model, and what the machine needs to do. See PLC programming.
+
+### Do you repair and manufacture PCBs?
+
+Yes. Delta Electric does both PCB repair and PCB manufacturing. It also repairs and programs ICs and microcontrollers.
 
 ### Which products and brands do you supply?
 

@@ -60,13 +60,15 @@ const WHATSAPP = '919820629644';
     }));
   })).then(x => x.flat()).catch(err => { catalogue = undefined; throw err; });
 
-  const words = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+  const words = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).map(w => w.length > 2 ? w.replace(/s$/, '') : w);
   const skip = new Set(words('a an the i we you your my me is are do does can could would have has need want looking for of to in on and or with what which how much price cost rate any some please it this that get buy sell available stock hello hi new sir'));
   const fixing = /\b(repair\w*|rewind\w*|fix\w*|broken|fault\w*|not working|burnt|service|servicing)\b/i;
   const making = /\b(make|made|manufactur\w*|custom\w*|build|built|fabricat\w*)\b/i;
 
   function find(list, q) {
-    const want = words(q).filter(w => !skip.has(w));
+    let want = words(q).filter(w => !skip.has(w));
+    const item = want.filter(w => !fixing.test(w));
+    if (item.length) want = item;
     if (!want.length) return [];
     if (fixing.test(q)) list = list.filter(c => c.file === 'repair.html');
     const hit = (text, w) => words(text).some(x => x === w || (w.length > 3 && x.startsWith(w)));
@@ -97,8 +99,8 @@ const WHATSAPP = '919820629644';
     catch { return say('I could not load the product list just now. Please browse the pages or call us.', [page('Products', 'retail.html'), ...reach]); }
     if (hits.length) return say(hits.length === 1 ? 'This looks right:' : 'These look closest:',
       [...hits.map(c => page(c.name + (c.price ? ', ' + c.price.toLowerCase() : ', ' + (c.file === 'repair.html' ? 'service' : 'made to order')), c.href)), phoneLink]);
-    if (fixing.test(q)) return say('We repair motors, alternators, transformers, AVRs, control cards and panels.', [page('Repair services', 'repair.html'), phoneLink]);
-    if (making.test(q)) return say('We build control panels and AVRs to order, and program PLCs.', [page('Manufacturing', 'manufacture.html'), phoneLink]);
+    if (fixing.test(q)) return say('We repair motors, alternators, transformers, AVRs, PCBs, control cards, microcontrollers and panels.', [page('Repair services', 'repair.html'), phoneLink]);
+    if (making.test(q)) return say('We build control panels, AVRs and PCBs, and program PLCs, ICs and microcontrollers.', [page('Manufacturing', 'manufacture.html'), phoneLink]);
     if (/\b(price|cost|rate|sell|products?|buy|parts?|spares?)\b/i.test(q)) return say('Guide prices are on the products page. Tell me a make or model and I will look it up.', [page('All products', 'retail.html')]);
     say('I could not find that in our list, but we may still be able to help. Please call with the make and model number.', reach);
   }
