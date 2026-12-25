@@ -157,9 +157,9 @@ ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:n
 .chat header{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 16px;background:var(--ink);color:#fff;border-bottom:4px solid var(--yellow)}
 .chat header h2{font-size:19px;margin:0}.chat header button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px}
 .log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
-.log>div{max-width:88%;padding:10px 14px;border-radius:8px;background:#eef0f2;align-self:flex-start;overflow-wrap:anywhere;font-size:15px}
+.log>div{white-space:pre-line;max-width:88%;padding:10px 14px;border-radius:8px;background:#eef0f2;align-self:flex-start;overflow-wrap:anywhere;font-size:15px}
 .log>.me{align-self:flex-end;background:var(--yellow)}.log a{display:block;padding:8px 0;font-weight:700;color:var(--ink);text-decoration:underline}
-.asks{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}.asks button{min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;font-size:14px;font-weight:700}.asks button:hover{background:var(--yellow)}
+.asks{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 12px;border-top:1px solid #dee2e6}.asks button{min-height:40px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;font-size:14px;font-weight:700}.asks button:hover{background:var(--yellow)}
 .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid #dee2e6}.chat input{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #868e96;border-radius:4px}
 
 /* motion helpers */
@@ -208,3 +208,4 @@ ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:n
 .faq p{margin:0;padding:0 24px 22px;max-width:70ch;line-height:1.65}
 .faq a{color:#a2470f;text-decoration:underline}
 @media(max-width:991px){.inner main>section:first-child{padding-top:120px}}
+@media(max-width:767px){.asks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.asks button{flex:none}}
