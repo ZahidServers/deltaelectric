@@ -11,25 +11,25 @@ const WHATSAPP = '919820629644';
   const page = (text, path) => ({ text, href: root + path });
 
   // Buttons
-  const bar = document.createElement('div');
-  bar.className = 'float';
-  bar.innerHTML = '<button type="button" aria-label="Ask a question" aria-expanded="false" aria-controls="chat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5h8M8 12h5" stroke-linecap="round"/></svg></button>';
+  const dock = document.createElement('div');
+  dock.className = 'float';
+  dock.innerHTML = '<button type="button" aria-label="Ask a question" aria-expanded="false" aria-controls="chat"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/><path d="M8 8.5h8M8 12h5" stroke-linecap="round"/></svg></button>';
   if (waLink) {
     const a = document.createElement('a');
     a.className = 'wa'; a.href = waLink.href; a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('aria-label', 'Message us on WhatsApp');
     a.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.8 8.8 0 1 1 8 19.3z" stroke-linejoin="round"/><path d="M9 7.6c-1.6 1.2-.4 4 1.3 5.7s4.5 2.9 5.7 1.3l-1.9-1.5-1.2.8c-1-.4-1.9-1.3-2.3-2.3l.8-1.2z" fill="currentColor" stroke="none"/></svg>';
-    bar.prepend(a);
+    dock.prepend(a);
   }
-  document.body.append(bar);
+  document.body.append(dock);
 
   // Panel
   const box = document.createElement('section');
   box.id = 'chat'; box.className = 'chat'; box.hidden = true;
   box.setAttribute('aria-label', 'Ask Delta Electric');
-  box.innerHTML = '<header><h2>Ask Delta Electric</h2><button type="button" aria-label="Close chat">×</button></header><div class="log" role="log"></div><div class="asks"></div><form><input id="ask" aria-label="Your question" placeholder="Part, model or question" autocomplete="off" required><button class="btn" type="submit">Ask</button></form>';
+  box.innerHTML = '<header><h2>Ask Delta Electric</h2><button type="button" aria-label="Close chat">×</button></header><div class="log" role="log"></div><div class="asks"></div><form><input id="ask" aria-label="Your question" placeholder="Part, model or question" autocomplete="off" required><button class="btn btn-primary" type="submit">Ask</button></form>';
   document.body.append(box);
-  const log = box.querySelector('.log'), input = box.querySelector('input'), toggle = bar.querySelector('button');
+  const log = box.querySelector('.log'), input = box.querySelector('input'), toggle = dock.querySelector('button');
 
   function say(text, links = [], mine = false) {
     const m = document.createElement('div');
@@ -51,8 +51,8 @@ const WHATSAPP = '919820629644';
     const res = await fetch(root + file);
     if (!res.ok) throw new Error(file);
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-    return [...doc.querySelectorAll('.card')].map(c => ({
-      file, name: c.querySelector('h2').textContent.trim(),
+    return [...doc.querySelectorAll('.portfolio-item')].map(c => ({
+      file, name: c.querySelector('.portfolio-caption h2').textContent.trim(),
       kind: c.querySelector('.kind').textContent,
       price: c.querySelector('.price')?.textContent,
       more: c.querySelector('.info').textContent + ' ' + (c.dataset.type || ''),
