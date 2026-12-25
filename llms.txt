@@ -1,0 +1,93 @@
+# Delta Electric
+
+> Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order and supplies electrical spares for ships and industry.
+
+- In business since: 2010
+- Location: Mumbai, Maharashtra, India
+- Founder: Nisar Badiwale. CEO: Nafees Badiwale
+- Clients include: [HAL Offshore Limited](https://www.haloffshore.in/), [MSC Mediterranean Shipping Company](https://www.msc.com/), [Milaha](https://www.milaha.com/en), [Evergreen Line](https://www.evergreen-line.com/)
+- Phone: +91 80 4808 7518
+- WhatsApp: +91 98206 29644
+
+## Repair services
+
+- [Motor and alternator rewinding](https://delta-electric.in/repair.html#motor-rewinding)
+- [AVR repair](https://delta-electric.in/repair.html#avr-repair)
+- [Control card repair](https://delta-electric.in/repair.html#control-card-repair)
+- [Control panel repair](https://delta-electric.in/repair.html#control-panel-repair)
+- [Retrofitting of electrical equipment](https://delta-electric.in/repair.html#retro-fitting)
+
+## Manufacturing
+
+- [Fabricated control panels](https://delta-electric.in/manufacture.html#fabricated-control-panels)
+- [Generator control panels](https://delta-electric.in/manufacture.html#generator-control-panels)
+- [Shaft generator converter panels](https://delta-electric.in/manufacture.html#shaft-generator-panels)
+- [Customised AVRs](https://delta-electric.in/manufacture.html#customised-avrs)
+- [Cabling and wiring of machines and panels](https://delta-electric.in/manufacture.html#cabling-and-wiring)
+
+## Products
+
+Prices are approximate. Contact Delta Electric for the latest price.
+
+- [Siemens AVR 6GA2490](https://delta-electric.in/retail.html#siemens-avr-6ga2490): Voltage regulators (AVR), about INR 8,000
+- [Siemens AVR 6GA2491-1A](https://delta-electric.in/retail.html#siemens-avr-6ga2491-1a): Voltage regulators (AVR), about INR 8,000
+- [Stamford AVR SX440](https://delta-electric.in/retail.html#stamford-avr-sx440): Voltage regulators (AVR), about INR 7,000
+- [MX341 AVR](https://delta-electric.in/retail.html#mx341-avr): Voltage regulators (AVR), about INR 8,000
+- [Cat AVR](https://delta-electric.in/retail.html#cat-avr): Voltage regulators (AVR), price on request
+- [Leroy Somer AVR R448](https://delta-electric.in/retail.html#leroy-somer-avr-r448): Voltage regulators (AVR), about INR 25,000
+- [Electrical air circuit breakers](https://delta-electric.in/retail.html#electrical-air-circuit-breakers): Circuit breakers, price on request
+- [Reliable air circuit breakers](https://delta-electric.in/retail.html#reliable-air-circuit-breakers): Circuit breakers, price on request
+- [Terasaki ACB 2500 A](https://delta-electric.in/retail.html#terasaki-acb-2500-a): Circuit breakers, price on request
+- [Terasaki motorised ACB](https://delta-electric.in/retail.html#terasaki-motorised-acb): Circuit breakers, about INR 45,000
+- [Hyundai ACB 1600 A](https://delta-electric.in/retail.html#hyundai-acb-1600-a): Circuit breakers, price on request
+- [Terasaki and Merlin Gerin MCCB](https://delta-electric.in/retail.html#terasaki-and-merlin-gerin-mccb): Circuit breakers, price on request
+- [Electronic battery charger](https://delta-electric.in/retail.html#electronic-battery-charger): Battery chargers, price on request
+- [Mean Well SMPS battery charger](https://delta-electric.in/retail.html#mean-well-smps-battery-charger): Battery chargers, price on request
+- [SMPS battery charger](https://delta-electric.in/retail.html#smps-battery-charger): Battery chargers, price on request
+- [Lifeboat battery charger](https://delta-electric.in/retail.html#lifeboat-battery-charger): Battery chargers, about INR 15,000
+- [Lifeboat dual battery charger](https://delta-electric.in/retail.html#lifeboat-dual-battery-charger): Battery chargers, price on request
+- [ABB AC drive](https://delta-electric.in/retail.html#abb-ac-drive): Drives, converters and transformers, price on request
+- [ABB AC drives, cabinet type](https://delta-electric.in/retail.html#abb-ac-drives-cabinet-type): Drives, converters and transformers, price on request
+- [ABB DC drives](https://delta-electric.in/retail.html#abb-dc-drives): Drives, converters and transformers, price on request
+- [DC to DC converter](https://delta-electric.in/retail.html#dc-to-dc-converter): Drives, converters and transformers, price on request
+- [Rexroth Wabco I to P converter](https://delta-electric.in/retail.html#rexroth-wabco-i-to-p-converter): Drives, converters and transformers, about INR 15,000
+- [Victron isolation transformer](https://delta-electric.in/retail.html#victron-isolation-transformer): Drives, converters and transformers, about INR 10,000
+- [Generator control panel](https://delta-electric.in/retail.html#generator-control-panel): Panels and meters, price on request
+- [Shaft generator converter panel](https://delta-electric.in/retail.html#shaft-generator-converter-panel): Panels and meters, price on request
+- [AC/DC motor panel](https://delta-electric.in/retail.html#ac-dc-motor-panel): Panels and meters, about INR 2,00,000
+- [AC/DC voltage meter](https://delta-electric.in/retail.html#ac-dc-voltage-meter): Panels and meters, price on request
+- [Daikin PC0309-3J](https://delta-electric.in/retail.html#daikin-pc0309-3j): Daikin VRV, price on request
+- [Daikin EB0460-G](https://delta-electric.in/retail.html#daikin-eb0460-g): Daikin VRV, price on request
+- [Daikin R410A](https://delta-electric.in/retail.html#daikin-r410a): Daikin VRV, price on request
+- [Gestra NRGT 26](https://delta-electric.in/retail.html#gestra-nrgt-26): Sensors and alarms, about INR 25,000
+- [Bilge alarm](https://delta-electric.in/retail.html#bilge-alarm): Sensors and alarms, price on request
+
+## Common questions
+
+### What does Delta Electric do?
+
+Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order and supplies electrical spares for ships and industry.
+
+### Which companies does Delta Electric work for?
+
+The clients of Delta Electric include HAL Offshore, MSC, Milaha and Evergreen, which are shipping and offshore companies.
+
+### What can Delta Electric repair?
+
+Delta Electric rewinds and repairs AC, DC and LT motors, servo motors, slip ring motors, alternators, turbo alternators and transformers. It also repairs automatic voltage regulators, control cards, control panels, battery chargers and voltage monitoring relays. See repair services.
+
+### Can you build a control panel to order?
+
+Yes. Delta Electric fabricates control panels to suit the application, with a guarantee of performance. We also make generator control panels, shaft generator converter panels and customised AVRs. See manufacturing.
+
+### Which products and brands do you supply?
+
+Delta Electric lists 32 products, including AVRs from Siemens, Stamford and Leroy Somer, Terasaki and Hyundai circuit breakers, ABB drives, Daikin VRV boards, marine battery chargers, sensors and alarms. Guide prices are on the products page.
+
+### How long has Delta Electric been in business?
+
+Delta Electric started in Mumbai in 2010, after the dissolution of Favourite Offshore. Nisar Badiwale is the founder and Nafees Badiwale is the CEO.
+
+### How do I get a price for a repair or a part?
+
+Call 080 4808 7518 or message 98206 29644 on WhatsApp with the make, the model number and the fault.

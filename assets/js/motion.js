@@ -118,6 +118,42 @@
     new IntersectionObserver(l => l[0].isIntersecting ? loop.play() : loop.pause()).observe(strip);
   }
 
+  // Clients: two rows drifting in opposite directions; they stop under the pointer
+  const lanes = document.querySelector('.lanes');
+  if (lanes && canMove) {
+    const first = $('ul', lanes), base = [...first.children];
+    const second = first.cloneNode(false);
+    const copy = li => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      $('a', c).tabIndex = -1;
+      $('img', c).loading = 'eager';
+      return c;
+    };
+    lanes.classList.add('moving');
+    second.setAttribute('aria-hidden', 'true');
+    second.append(...[...base.slice(2), ...base.slice(0, 2)].map(copy));
+    lanes.append(second);
+    let loops = [], seen = false, held = false;
+    const drive = () => loops.forEach(l => seen && !held ? l.play() : l.pause());
+    const build = () => {
+      loops.forEach(l => l.pause());
+      loops = [first, second].map((row, i) => {
+        [...row.children].slice(base.length).forEach(c => c.remove());
+        const width = base.length * base[0].getBoundingClientRect().width, set = [...row.children];
+        for (let n = Math.ceil(lanes.clientWidth / width); n > 0; n--) row.append(...set.map(copy));
+        return anime({ targets: row, translateX: i ? [-width, 0] : [0, -width], duration: width * 27, easing: 'linear', loop: true, autoplay: false });
+      });
+      drive();
+    };
+    build();
+    let wide = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; build(); } });
+    ['mouseenter', 'focusin'].forEach(e => lanes.addEventListener(e, () => { held = true; drive(); }));
+    ['mouseleave', 'focusout'].forEach(e => lanes.addEventListener(e, () => { held = false; drive(); }));
+    new IntersectionObserver(l => { seen = l[0].isIntersecting; drive(); }).observe(lanes);
+  }
+
   if (canMove) {
     const below = el => el.getBoundingClientRect().top > innerHeight * .95;
     const jobs = new Map();
@@ -181,7 +217,8 @@
     });
 
     reveal($$('.team-member'), { translateY: [40, 0], scale: [.85, 1] }, { gap: 150, per: 2, time: 900, ease: 'easeOutBack' });
-    reveal($$('.clients img'), { translateX: [60, 0] }, { gap: 110, per: 4 });
+    reveal($$('.lanes'), { translateY: [34, 0] });
+    reveal($$('.faq details'), { translateY: [30, 0] }, { gap: 70, per: 7 });
     reveal($$('#contact .form-group, #contact .btn-xl, #contact .form-note'), { translateY: [34, 0] }, { gap: 80, per: 6 });
   }
 }
