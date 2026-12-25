@@ -122,3 +122,10 @@ addEventListener('hashchange', openFromHash);
 
 // Going to the top of the home page leaves a plain / in the address bar
 addEventListener('hashchange', () => { if (location.hash === '#page-top') history.replaceState(null, '', location.pathname + location.search); });
+
+// The map behind the contact form loads only when that section is close
+const contact = $('section#contact');
+if (contact) new IntersectionObserver((l, o) => { if (l.some(x => x.isIntersecting)) { contact.classList.add('near'); o.disconnect(); } }, { rootMargin: '900px' }).observe(contact);
+
+// A link from another page jumps straight to its section; smooth scrolling starts once the page has settled
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 300));
