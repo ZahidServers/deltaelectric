@@ -1,6 +1,6 @@
 # Delta Electric
 
-> Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order and supplies electrical spares for ships and industry.
+> Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order, programs PLCs and supplies electrical spares for ships and industry.
 
 - In business since: 2010
 - Location: Mumbai, Maharashtra, India
@@ -20,6 +20,7 @@
 ## Manufacturing
 
 - [Fabricated control panels](https://delta-electric.in/manufacture.html#fabricated-control-panels)
+- [PLC programming](https://delta-electric.in/manufacture.html#plc-programming)
 - [Generator control panels](https://delta-electric.in/manufacture.html#generator-control-panels)
 - [Shaft generator converter panels](https://delta-electric.in/manufacture.html#shaft-generator-panels)
 - [Customised AVRs](https://delta-electric.in/manufacture.html#customised-avrs)
@@ -89,7 +90,7 @@ Prices are approximate. Contact Delta Electric for the latest price.
 
 ### What does Delta Electric do?
 
-Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order and supplies electrical spares for ships and industry.
+Delta Electric is an electrical repair, manufacturing and supply company in Mumbai, India. It rewinds motors and alternators, repairs AVRs and control cards, builds control panels to order, programs PLCs and supplies electrical spares for ships and industry.
 
 ### Which companies does Delta Electric work for?
 
@@ -102,6 +103,10 @@ Delta Electric rewinds and repairs AC, DC and LT motors, servo motors, slip ring
 ### Can you build a control panel to order?
 
 Yes. Delta Electric fabricates control panels to suit the application, with a guarantee of performance. We also make generator control panels, shaft generator converter panels and customised AVRs. See manufacturing.
+
+### Do you do PLC programming?
+
+Yes. Delta Electric programs PLCs for control panels and machines. Tell us the PLC make and model, and what the machine needs to do. See PLC programming.
 
 ### Which products and brands do you supply?
 

@@ -82,6 +82,7 @@ const WHATSAPP = '919820629644';
   const fixed = [
     [/^\s*(hi|hello|hey|salaam|salam|namaste|good (morning|afternoon|evening))\b[\s!.]*$/i, () => say('Hello. Tell me the part, model number or repair you need.')],
     [/\b(clients?|customers?|worked (with|for)|work (with|for))\b(?!\s+(care|support|service))/i, () => say('Our clients include 20 shipping and offshore companies: HAL Offshore, Maersk, MSC, CMA CGM, Milaha, Hapag-Lloyd, Ocean Network Express (ONE), COSCO Shipping Lines, X-Press Feeders, Unifeeder (DP World), Evergreen, OOCL, ZIM, HMM, SAFEEN Feeders, Global Feeder Shipping (GFS), Transworld (Shreyas Shipping), CULines, Samudera Shipping Line and RCL.', [page('Our clients', 'index.html#clients')])],
+    [/\bplcs?\b/i, () => say('Yes, we do PLC programming for control panels and machines. Please send the PLC make and model.', [page('PLC programming', 'manufacture.html#plc-programming'), ...reach])],
     [/\b(where|address|location|located|city)\b/i, () => say('We are in Mumbai, Maharashtra. Call us for directions.', reach)],
     [/\b(hours|timings?|open|closed|sunday)\b/i, () => say('I do not have our working hours here. Please call to check.', reach)],
     [/\b(phone|call|contact|whatsapp|e-?mail|number|talk|speak)\b(?!.*\b(model|part|serial)\b)/i, () => say('You can reach us here:', reach)],
@@ -97,7 +98,7 @@ const WHATSAPP = '919820629644';
     if (hits.length) return say(hits.length === 1 ? 'This looks right:' : 'These look closest:',
       [...hits.map(c => page(c.name + (c.price ? ', ' + c.price.toLowerCase() : ', ' + (c.file === 'repair.html' ? 'service' : 'made to order')), c.href)), phoneLink]);
     if (fixing.test(q)) return say('We repair motors, alternators, transformers, AVRs, control cards and panels.', [page('Repair services', 'repair.html'), phoneLink]);
-    if (making.test(q)) return say('We build control panels and AVRs to order.', [page('Manufacturing', 'manufacture.html'), phoneLink]);
+    if (making.test(q)) return say('We build control panels and AVRs to order, and program PLCs.', [page('Manufacturing', 'manufacture.html'), phoneLink]);
     if (/\b(price|cost|rate|sell|products?|buy|parts?|spares?)\b/i.test(q)) return say('Guide prices are on the products page. Tell me a make or model and I will look it up.', [page('All products', 'retail.html')]);
     say('I could not find that in our list, but we may still be able to help. Please call with the make and model number.', reach);
   }
