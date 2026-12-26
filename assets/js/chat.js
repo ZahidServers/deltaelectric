@@ -79,7 +79,8 @@ const WHATSAPP = '919820629644';
       kind: c.querySelector('.kind').textContent,
       price: c.querySelector('.price')?.textContent,
       more: [...c.querySelectorAll('.info *')].filter(e => !e.children.length).map(e => e.textContent).join(' ') + ' ' + (c.dataset.type || ''),
-      href: file + '#' + c.id
+      // Services with a page of their own link there; the rest open their popup
+      href: file !== 'retail' && [...c.querySelectorAll('.acts a')].map(a => a.getAttribute('href')).find(h => /^\/(motor-rewinding|avr-repair|pcb-repair|control-panels|plc-programming)$/.test(h))?.slice(1) || file + '#' + c.id
     })));
     const faq = [...pages[0][1].querySelectorAll('.faq details')].map(d => ({
       q: d.querySelector('summary').textContent.trim(),
@@ -159,12 +160,12 @@ const WHATSAPP = '919820629644';
     say(f.a, [...f.links, ...extra], next);
   };
   const terms = [
-    [/^(avr|automatic voltage regulator|voltage regulator)$/, 'An AVR, or automatic voltage regulator, keeps a generator\'s output voltage steady when the load changes. We repair, make and supply them.', [page('AVR repair', 'repair#avr-repair'), page('AVRs and prices', 'retail?type=voltage-regulators-avr')]],
-    [/^(plc|programmable logic controller)$/, 'A PLC, or programmable logic controller, is a small industrial computer that controls a machine or panel. We program them.', [page('PLC programming', 'manufacture#plc-programming')]],
-    [/^(pcb|printed circuit board)$/, 'A PCB, or printed circuit board, holds and connects the parts of an electronic circuit. We repair and manufacture them.', [page('PCB repair', 'repair#pcb-repair'), page('PCB manufacturing', 'manufacture#pcb-manufacturing')]],
+    [/^(avr|automatic voltage regulator|voltage regulator)$/, 'An AVR, or automatic voltage regulator, keeps a generator\'s output voltage steady when the load changes. We repair, make and supply them.', [page('AVR repair', 'avr-repair'), page('AVRs and prices', 'retail?type=voltage-regulators-avr')]],
+    [/^(plc|programmable logic controller)$/, 'A PLC, or programmable logic controller, is a small industrial computer that controls a machine or panel. We program them.', [page('PLC programming', 'plc-programming')]],
+    [/^(pcb|printed circuit board)$/, 'A PCB, or printed circuit board, holds and connects the parts of an electronic circuit. We repair and manufacture them.', [page('PCB repair', 'pcb-repair')]],
     [/^(microcontroller|mcu)$/, 'A microcontroller is a small computer on one chip that runs an electronic device. We program and repair them.', [page('Microcontroller programming', 'manufacture#ic-and-microcontroller-programming')]],
     [/^(acb|air circuit breaker|mccb|circuit breaker)$/, 'A circuit breaker cuts the power when there is an overload or short circuit. ACBs are used for large currents and MCCBs for smaller ones.', [page('Circuit breakers', 'retail?type=circuit-breakers')]],
-    [/^((motor )?rewinding|motor winding)$/, 'Rewinding replaces the burnt or worn copper windings inside a motor or alternator, so the machine can be used again.', [page('Motor rewinding', 'repair#motor-rewinding')]],
+    [/^((motor )?rewinding|motor winding)$/, 'Rewinding replaces the burnt or worn copper windings inside a motor or alternator, so the machine can be used again.', [page('Motor rewinding', 'motor-rewinding')]],
     [/^(retro ?fitting|retrofit)$/, 'Retrofitting means fitting newer parts into existing electrical equipment instead of replacing all of it.', [page('Retro fitting', 'repair#retro-fitting')]]
   ];
 
@@ -206,8 +207,8 @@ const WHATSAPP = '919820629644';
 
     // Named makes
     [/\b(plcs?|allen ?bradley|mitsubishi|ladder logic)\b/, q => fixing.test(q) && !/program/.test(q)
-      ? say('We program PLCs and repair control panels, control cards and PCBs. Send us the PLC make, model and fault to check the repair.', [page('PLC programming', 'manufacture#plc-programming'), ...reach])
-      : say('Yes, we program Siemens, Allen-Bradley, Mitsubishi and Delta Electronics PLCs. Please send the make and model.', [page('PLC programming', 'manufacture#plc-programming'), ...reach], ['IC programming', 'Custom control panel', 'How do I get a price?', 'Contact'])],
+      ? say('We program PLCs and repair control panels, control cards and PCBs. Send us the PLC make, model and fault to check the repair.', [page('PLC programming', 'plc-programming'), ...reach])
+      : say('Yes, we program Siemens, Allen-Bradley, Mitsubishi and Delta Electronics PLCs. Please send the make and model.', [page('PLC programming', 'plc-programming'), ...reach], ['IC programming', 'Custom control panel', 'How do I get a price?', 'Contact'])],
     [/\b(stm32\w*|atmega\w*|pic\d+\w*|(pic|avr) (chips?|ics?|micro\w*|program\w*))\b|^pic$|\bprogram\w* (a )?pic\b/, () => say('Yes, we program PIC, AVR (ATmega) and STM32 microcontrollers. Please send the chip number.', [page('IC and microcontroller programming', 'manufacture#ic-and-microcontroller-programming'), ...reach])]
   ];
 

@@ -213,6 +213,9 @@
     });
 
     reveal($$('.team-member'), { translateY: [40, 0], scale: [.85, 1] }, { gap: 150, per: 2, time: 900, ease: 'easeOutBack' });
+    reveal($$('.jobs li, .rel li'), { translateY: [34, 0] }, { gap: 70, per: 3 });
+    reveal($$('.signs li'), { translateX: [-24, 0] }, { gap: 70, per: 5 });
+    reveal($$('.shot'), { clipPath: [shut, open] }, { time: 900, ease: 'easeInOutCubic' });
     reveal($$('.lanes'), { translateY: [34, 0] });
     reveal($$('.faq details'), { translateY: [30, 0] }, { gap: 70, per: 7 });
     reveal($$('#contact .form-group, #contact .btn-xl, #contact .form-note'), { translateY: [34, 0] }, { gap: 80, per: 6 });

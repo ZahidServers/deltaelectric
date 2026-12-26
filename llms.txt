@@ -11,24 +11,32 @@
 
 ## Repair services
 
-- [Motor and alternator rewinding](https://delta-electric.in/repair#motor-rewinding)
-- [AVR repair](https://delta-electric.in/repair#avr-repair)
+- [Motor and alternator rewinding](https://delta-electric.in/motor-rewinding)
+- [AVR repair](https://delta-electric.in/avr-repair)
 - [Control card repair](https://delta-electric.in/repair#control-card-repair)
-- [PCB repair](https://delta-electric.in/repair#pcb-repair)
+- [PCB repair](https://delta-electric.in/pcb-repair)
 - [IC and microcontroller repair](https://delta-electric.in/repair#ic-and-microcontroller-repair)
 - [Control panel repair](https://delta-electric.in/repair#control-panel-repair)
 - [Retrofitting of electrical equipment](https://delta-electric.in/repair#retro-fitting)
 
 ## Manufacturing
 
-- [Fabricated control panels](https://delta-electric.in/manufacture#fabricated-control-panels)
-- [PLC programming](https://delta-electric.in/manufacture#plc-programming)
+- [Fabricated control panels](https://delta-electric.in/control-panels)
+- [PLC programming](https://delta-electric.in/plc-programming)
 - [PCB manufacturing](https://delta-electric.in/manufacture#pcb-manufacturing)
 - [IC and microcontroller programming](https://delta-electric.in/manufacture#ic-and-microcontroller-programming)
 - [Generator control panels](https://delta-electric.in/manufacture#generator-control-panels)
 - [Shaft generator converter panels](https://delta-electric.in/manufacture#shaft-generator-panels)
 - [Customised AVRs](https://delta-electric.in/manufacture#customised-avrs)
 - [Cabling and wiring of machines and panels](https://delta-electric.in/manufacture#cabling-and-wiring)
+
+## Service pages
+
+- [Motor rewinding](https://delta-electric.in/motor-rewinding): Delta Electric rewinds and repairs AC, DC and LT motors, alternators and transformers for ships and industry. We have worked from Mumbai since 2010.
+- [AVR repair](https://delta-electric.in/avr-repair): Delta Electric repairs automatic voltage regulators (AVRs) for generators. If yours cannot be repaired, we can make one to your requirement or supply a replacement.
+- [PCB repair and manufacturing](https://delta-electric.in/pcb-repair): Delta Electric repairs and manufactures printed circuit boards and control cards. We also repair and program ICs and microcontrollers.
+- [Control panels](https://delta-electric.in/control-panels): Delta Electric fabricates control panels to suit the application, with a guarantee of performance. We also repair, rewire and retrofit existing panels.
+- [PLC programming](https://delta-electric.in/plc-programming): Delta Electric programs PLCs for control panels and machines. We can also build the control panel and wire the machine, so one team handles the whole job.
 
 ## Clients
 
@@ -106,7 +114,7 @@ Delta Electric rewinds and repairs AC, DC and LT motors, servo motors, slip ring
 
 ### Can you build a control panel to order?
 
-Yes. Delta Electric fabricates control panels to suit the application, with a guarantee of performance. We also make generator control panels, shaft generator converter panels and customised AVRs. See manufacturing.
+Yes. Delta Electric fabricates control panels to suit the application, with a guarantee of performance. We also make generator control panels, shaft generator converter panels and customised AVRs. See control panels.
 
 ### Do you do PLC programming?
 
@@ -114,7 +122,7 @@ Yes. Delta Electric programs Siemens, Allen-Bradley, Mitsubishi and Delta Electr
 
 ### Do you repair and manufacture PCBs?
 
-Yes. Delta Electric does both PCB repair and PCB manufacturing. Send the board or its details for a price.
+Yes. Delta Electric does both PCB repair and manufacturing. Send the board or its details for a price.
 
 ### Which microcontrollers do you program?
 

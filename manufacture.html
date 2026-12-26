@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <script>(l=>{const p=l.pathname,c=p.replace(/^\/index(\.html)?$/,'/').replace(/^(\/(repair|manufacture|retail))(\.html|\/)$/,'$1');if(c!==p)p.endsWith('/')?l.replace(c+l.search+l.hash):history.replaceState(null,'',c+l.search+l.hash)})(location)</script>
+  <script>(l=>{const p=l.pathname,c=p.replace(/^\/index(\.html)?$/,'/').replace(/^(\/[a-z-]+)(\.html|\/)$/,'$1');if(c!==p)p.endsWith('/')?l.replace(c+l.search+l.hash):history.replaceState(null,'',c+l.search+l.hash)})(location)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Control panels, PCBs and PLC programming | Delta Electric</title>
   <meta name="description" content="Control panels, PCB manufacturing, PLC, IC and microcontroller programming, customised AVRs and machine wiring. Delta Electric, Mumbai.">
@@ -144,6 +144,30 @@ header.masthead .slide .intro-heading{font-size:clamp(36px,6.4vw,78px);line-heig
 .team-member{margin-bottom:30px}.team-member img{object-fit:cover;box-shadow:0 6px 22px #21252926;transition:border-color .3s,transform .4s}.team-member:hover img{border-color:var(--yellow);transform:scale(1.03)}.team-member h3{font-size:24px;margin:22px 0 0}
 .clients ul{margin-bottom:0}.clients li{padding:16px 24px;text-align:center}.clients img{height:74px;width:100%;object-fit:contain}
 .clients a{display:block;color:var(--ink);font:700 17px/1.3 Cabin,sans-serif}.clients a span{display:block;margin-top:16px}.clients a:hover span,.clients a:focus-visible span{text-decoration:underline}
+.split{display:grid;gap:36px;align-items:center}
+.lead{padding:104px 0 56px;background:var(--ink);color:#fff}
+.lead h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 18px}.lead p{font-size:18px;max-width:58ch}
+.lead .crumbs{font-size:15px;margin-bottom:22px;color:#ced4da}.crumbs a{color:var(--yellow)}
+.lead .acts,.send .acts{justify-content:flex-start}.lead .btn-dark{background:#fff;color:var(--ink);border-color:#fff}.lead .btn-dark::after{background:#fed13666}
+.split>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.lead img,.shot{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.jobs,.rel,.signs{list-style:none;margin:0;padding:0}
+.jobs{display:grid;gap:0 36px;margin-top:28px}
+.jobs li{padding:20px 0;border-top:1px solid #ced4da}.jobs h3{font-size:22px;margin:0 0 6px}.jobs p{margin:0;color:#495057}
+.jobs.links li{padding:0}.jobs.links a,.rel a{display:block;color:var(--ink);text-decoration:none}.jobs.links a{padding:18px 0}
+.jobs b,.rel b{display:block;font:700 20px/1.3 Cabin,sans-serif}.jobs span,.rel span{color:#495057}
+.jobs a:hover b,.rel a:hover b{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:4px}
+.jobs p a,.faq p a,.crumbs a{text-decoration:underline}.jobs p a{color:#a2470f}
+.signs li{position:relative;padding:10px 0 10px 30px;font-size:17px}
+.signs li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:16px;background:var(--orange);clip-path:polygon(0 0,100% 50%,0 100%)}
+.signs+p{margin:18px 0 0;color:#495057}
+.send{background:var(--yellow)}.send .signs li::before{background:var(--ink)}
+.rel{display:grid;grid-template-columns:1fr 1fr;gap:24px 18px;margin-top:28px}
+.rel img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:12px}
+.dropdown-divider{height:1px;margin:8px 0;background:#dee2e6}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-bottom:18px}.foot-links a{display:inline-block;padding:10px 0}
+@media(min-width:768px){.split{grid-template-columns:1.15fr 1fr;gap:56px}.jobs{grid-template-columns:1fr 1fr}.rel{grid-template-columns:repeat(3,1fr)}.lead{padding:136px 0 80px}}
+@media(min-width:992px){.jobs{grid-template-columns:repeat(3,1fr)}}
 section#contact{background-image:none}
 section#contact.near{background-image:url(assets/img/map-image.webp)}
 #contact p.text-muted{color:#ced4da!important}
@@ -235,7 +259,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
 .strip::-webkit-scrollbar,.asks::-webkit-scrollbar{display:none}
 @media print{.ring{display:none}}</style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://delta-electric.in/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://delta-electric.in/manufacture"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Manufacturing by Delta Electric", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "Fabricated control panels", "url": "https://delta-electric.in/manufacture#fabricated-control-panels", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "PLC programming", "url": "https://delta-electric.in/manufacture#plc-programming", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "PCB manufacturing", "url": "https://delta-electric.in/manufacture#pcb-manufacturing", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "IC and microcontroller programming", "url": "https://delta-electric.in/manufacture#ic-and-microcontroller-programming", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Service", "name": "Generator control panels", "url": "https://delta-electric.in/manufacture#generator-control-panels", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Service", "name": "Shaft generator converter panels", "url": "https://delta-electric.in/manufacture#shaft-generator-panels", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Service", "name": "Customised AVRs", "url": "https://delta-electric.in/manufacture#customised-avrs", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Service", "name": "Cabling and wiring of machines and panels", "url": "https://delta-electric.in/manufacture#cabling-and-wiring", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Manufacturing by Delta Electric", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "Fabricated control panels", "url": "https://delta-electric.in/control-panels", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "PLC programming", "url": "https://delta-electric.in/plc-programming", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "PCB manufacturing", "url": "https://delta-electric.in/manufacture#pcb-manufacturing", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "IC and microcontroller programming", "url": "https://delta-electric.in/manufacture#ic-and-microcontroller-programming", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Service", "name": "Generator control panels", "url": "https://delta-electric.in/manufacture#generator-control-panels", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Service", "name": "Shaft generator converter panels", "url": "https://delta-electric.in/manufacture#shaft-generator-panels", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Service", "name": "Customised AVRs", "url": "https://delta-electric.in/manufacture#customised-avrs", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Service", "name": "Cabling and wiring of machines and panels", "url": "https://delta-electric.in/manufacture#cabling-and-wiring", "provider": {"@type": "LocalBusiness", "@id": "https://delta-electric.in/#business", "name": "Delta Electric", "url": "https://delta-electric.in/"}}}]}</script>
 </head>
 <body id="page-top" class="inner">
   <a class="skip" href="#main">Skip to content</a>
@@ -257,6 +281,12 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
               <a class="dropdown-item" href="/manufacture" aria-current="page">Customized Manufacturing</a>
               <a class="dropdown-item" href="/repair">Repair Services</a>
               <a class="dropdown-item" href="/#faq">Common Questions</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="/motor-rewinding">Motor rewinding</a>
+              <a class="dropdown-item" href="/avr-repair">AVR repair</a>
+              <a class="dropdown-item" href="/pcb-repair">PCB repair and manufacturing</a>
+              <a class="dropdown-item" href="/control-panels">Control panels</a>
+              <a class="dropdown-item" href="/plc-programming">PLC programming</a>
             </div></li>
           <li class="nav-item"><a class="nav-link" href="tel:+918048087518">080 4808 7518</a></li>
         </ul>
@@ -281,7 +311,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
             <p class="item-intro text-muted">Built for your application</p>
             <img class="popup-photo" src="assets/img/5th.webp" alt="Fabricated Control Panels" width="390" height="300" loading="lazy">
             <div class="info"><ul class="list-unstyled covers"><li>Fabricated to suit the application</li><li>Guarantee of performance</li><li>Repair of existing panels too</li></ul></div>
-            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20Fabricated%20Control%20Panels" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/repair#control-panel-repair">See panel repair</a></div>
+            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20Fabricated%20Control%20Panels" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/control-panels">About control panels</a></div>
             <div class="steps"><button type="button" data-step="-1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" data-step="1">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
           </dialog>
         </div>
@@ -296,7 +326,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
             <p class="item-intro text-muted">Control panels and machines</p>
             <img class="popup-photo" src="assets/img/500.webp" alt="PLC Programming" width="396" height="300" loading="lazy">
             <div class="info"><ul class="list-unstyled covers"><li>PLC programming for control panels and machines</li><li>Siemens, Allen-Bradley, Mitsubishi and Delta Electronics PLCs</li><li>Control panels fabricated to suit the application</li><li>Cabling and wiring of machines and panels</li></ul></div>
-            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20PLC%20Programming" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/manufacture#fabricated-control-panels">See panel building</a></div>
+            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20PLC%20Programming" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/plc-programming">About PLC programming</a></div>
             <div class="steps"><button type="button" data-step="-1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" data-step="1">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
           </dialog>
         </div>
@@ -311,7 +341,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
             <p class="item-intro text-muted">Printed circuit boards</p>
             <img class="popup-photo" src="assets/img/123.webp" alt="PCB Manufacturing" width="396" height="300" loading="lazy">
             <div class="info"><ul class="list-unstyled covers"><li>Manufacturing of printed circuit boards (PCBs)</li><li>Control card manufacturing</li><li>PCB repair</li></ul></div>
-            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20PCB%20Manufacturing" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/repair#pcb-repair">See PCB repair</a></div>
+            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20PCB%20Manufacturing" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/pcb-repair">About PCB manufacturing</a></div>
             <div class="steps"><button type="button" data-step="-1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" data-step="1">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
           </dialog>
         </div>
@@ -341,7 +371,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
             <p class="item-intro text-muted">Customised panels</p>
             <img class="popup-photo" src="assets/img/generator-control-pannel-250x250.webp" alt="Generator Control Panels" width="396" height="300" loading="lazy">
             <div class="info"><ul class="list-unstyled covers"><li>Sheet metal panels for generators</li><li>Customised to your requirement</li></ul></div>
-            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20Generator%20Control%20Panels" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/retail#generator-control-panel">See the product</a></div>
+            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20Generator%20Control%20Panels" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/control-panels">About control panels</a><a class="btn btn-outline-dark" href="/retail#generator-control-panel">See the product</a></div>
             <div class="steps"><button type="button" data-step="-1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" data-step="1">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
           </dialog>
         </div>
@@ -371,7 +401,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
             <p class="item-intro text-muted">Automatic Voltage Regulators</p>
             <img class="popup-photo" src="assets/img/6th.webp" alt="Customised AVRs" width="390" height="300" loading="lazy">
             <div class="info"><ul class="list-unstyled covers"><li>AVRs manufactured to your requirement</li><li>Repair of existing AVRs too</li></ul></div>
-            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20Customised%20AVRs" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/repair#avr-repair">See AVR repair</a></div>
+            <div class="acts"><a class="btn btn-primary" href="tel:+918048087518"><i class="fa fa-phone" aria-hidden="true"></i> Call us</a><a class="btn btn-dark" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20Customised%20AVRs" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-outline-dark" href="/avr-repair">About AVR work</a></div>
             <div class="steps"><button type="button" data-step="-1"><i class="fa fa-angle-left" aria-hidden="true"></i> Previous</button><button type="button" data-step="1">Next <i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
           </dialog>
         </div>
@@ -410,6 +440,7 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
   </main>
   <footer>
     <div class="container">
+      <nav class="foot-links" aria-label="Services"><a href="/motor-rewinding">Motor rewinding</a><a href="/avr-repair">AVR repair</a><a href="/pcb-repair">PCB repair and manufacturing</a><a href="/control-panels">Control panels</a><a href="/plc-programming">PLC programming</a><a href="/retail">Products</a></nav>
       <div class="row align-items-center">
         <div class="col-md-4"><span class="copyright">Copyright © Delta Electric, Mumbai, India</span></div>
         <div class="col-md-4"><ul class="list-inline social-buttons">
