@@ -76,6 +76,13 @@
     run();
   }
 
+  // Service pages: the same entrance as the first slide
+  const hero = document.querySelector('.hero');
+  if (hero && canMove) {
+    anime({ targets: $('picture img', hero), scale: [1.12, 1], duration: 7000, easing: 'easeOutQuad' });
+    anime({ targets: split($('.intro-heading', hero)), translateY: [22, 0], delay: anime.stagger(60), duration: 800, easing: 'easeOutExpo' });
+  }
+
   // Bar shrink and scroll progress work with or without motion
   const line = document.createElement('i');
   line.className = 'progress-line';
@@ -180,7 +187,7 @@
       const kind = Object.keys(act).find(k => icon.classList.contains('fa-' + k));
       anime.set([disc, icon, ...rest], { opacity: 0 });
       when(s, () => {
-        const d = innerWidth > 767 ? i * 160 : 0;
+        const d = innerWidth > 767 ? i % 3 * 160 : 0;
         anime({ targets: disc, opacity: [0, 1], scale: [0, 1], delay: d, duration: 900, easing: 'easeOutElastic(1, .6)', complete: clear });
         anime({ targets: icon, opacity: [0, 1], ...act[kind], delay: d + 220, duration: 1100, easing: 'easeOutBack', complete: clear });
         anime({ targets: rest, opacity: [0, 1], translateY: [26, 0], delay: anime.stagger(90, { start: d + 320 }), duration: 650, easing: 'easeOutCubic', complete: clear });
@@ -213,8 +220,8 @@
     });
 
     reveal($$('.team-member'), { translateY: [40, 0], scale: [.85, 1] }, { gap: 150, per: 2, time: 900, ease: 'easeOutBack' });
-    reveal($$('.jobs li, .rel li'), { translateY: [34, 0] }, { gap: 70, per: 3 });
-    reveal($$('.signs li'), { translateX: [-24, 0] }, { gap: 70, per: 5 });
+    reveal($$('.signs.big li'), { translateX: [-24, 0] }, { gap: 70, per: 5 });
+    reveal($$('.arrow-pic'), { translateX: [-70, 0] }, { gap: 170, per: 3, time: 900 });
     reveal($$('.shot'), { clipPath: [shut, open] }, { time: 900, ease: 'easeInOutCubic' });
     reveal($$('.lanes'), { translateY: [34, 0] });
     reveal($$('.faq details'), { translateY: [30, 0] }, { gap: 70, per: 7 });
