@@ -112,6 +112,7 @@ header.masthead .slide .intro-heading{font-size:clamp(36px,6.4vw,78px);line-heig
 #portfolio .portfolio-item .portfolio-caption{max-width:none;padding:22px 18px}
 .portfolio-caption h2,.portfolio-caption h3{font-size:22px;margin:0 0 4px}
 #portfolio .portfolio-caption .price{font-weight:700;font-style:normal;margin:8px 0 0}
+@media(min-width:768px){.ask-item.col-md-8{flex:0 0 66.6667%;max-width:66.6667%}}.foot .social-buttons a{text-align:center}
 .ask{display:flex;flex-direction:column;justify-content:center;padding:28px;text-align:center;background:#fff}
 .ask-item{margin-bottom:30px}
 .find{margin-bottom:12px}.find label{font-weight:700}.find .form-control{height:50px}.find>div{margin-bottom:14px}
@@ -162,24 +163,30 @@ header.masthead.hero .slide .intro-heading{margin-bottom:22px}
 .signs li{position:relative;padding:8px 0 8px 28px}
 .signs li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:16px;background:var(--orange);clip-path:polygon(0 0,100% 50%,0 100%)}
 .signs.big li{padding:15px 0 15px 34px;font-size:19px;line-height:1.45;border-bottom:1px solid #dee2e6}.signs.big li::before{top:20px}.signs.big li:last-child{border:0}
-#steps{background:var(--ink);color:#fff}#steps .section-subheading{color:#ced4da!important}.flow p,.flow .signs{color:#ced4da}
-.flow{list-style:none;margin:0 0 44px;padding:0;display:grid;gap:44px}
-.flow h3{font-size:24px;margin:22px 0 8px;color:#fff}.flow p{margin:0;font-size:16px;line-height:1.6}.flow .signs{margin:8px 0 10px;font-size:16px}
-.arrow-pic{position:relative;height:190px;background:var(--orange);clip-path:polygon(0 0,calc(100% - 44px) 0,100% 50%,calc(100% - 44px) 100%,0 100%)}
+#steps{background:var(--ink);color:#fff}#steps .section-subheading{color:#ced4da!important}
+.flow{list-style:none;margin:0 0 48px;padding:0;display:grid;gap:32px}
+.flow p,.sendbox p{margin:0;font-size:17px;line-height:1.6;color:#ced4da}.flow p{padding:16px 24px 0}
+.arrow-pic{position:relative;height:210px;background:var(--ink);clip-path:polygon(0 0,calc(100% - 44px) 0,100% 50%,calc(100% - 44px) 100%,0 100%)}
 .arrow-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.arrow-pic.mark{background:var(--yellow);color:var(--ink);font-size:84px;display:grid;place-items:center}
-.arrow-pic b{position:absolute;left:0;bottom:0;min-width:58px;padding:9px 14px;background:var(--ink);color:var(--yellow);font:700 38px/1 Cabin,sans-serif;text-align:center}
+.arrow-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000000d9,#00000080 45%,#0000 85%)}
+.arrow-pic h3{position:absolute;z-index:1;left:24px;right:52px;bottom:18px;margin:0;font-size:25px;line-height:1.15;color:#fff}
+.arrow-pic b{display:block;margin-bottom:6px;font-size:52px;line-height:1;color:var(--yellow)}
+.arrow-pic.mark{background:var(--yellow)}.mark::after{display:none}.arrow-pic.mark h3,.arrow-pic.mark b{color:var(--ink)}
+.mark .fa{position:absolute;right:62px;top:26px;font-size:76px;color:var(--ink)}
+.sendbox{display:grid;gap:22px;padding:28px 24px;background:#2c3238;border-left:6px solid var(--yellow)}
+.sendbox h3{font-size:25px;margin:0 0 8px;color:#fff}.sendbox .signs{font-size:17px;line-height:1.45}.sendbox .acts{margin:0;justify-content:flex-start}
 @media(hover:hover){.flow li:hover img{transform:scale(1.06)}}
-@media(min-width:768px){.flow{grid-template-columns:repeat(3,1fr);gap:0}.flow h3,.flow p,.flow .signs{margin-right:36px}.flow li+li h3,.flow li+li p{margin-left:14px;margin-right:22px}.arrow-pic{height:clamp(170px,19vw,250px)}
-.flow li+li .arrow-pic{margin-left:-32px;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 50%,calc(100% - 44px) 100%,0 100%,44px 50%)}.flow li+li b{padding-left:36px}}
-.faq a,.section-subheading a{text-decoration:underline}#contact .section-subheading a{color:var(--yellow)}
 @media(min-width:768px){.split{grid-template-columns:1fr 1.1fr;gap:56px}.discs{grid-template-columns:repeat(2,1fr)}
-}
+.flow{grid-template-columns:repeat(3,1fr);gap:0}.arrow-pic{height:clamp(200px,21vw,290px)}
+.flow li+li .arrow-pic{margin-left:-32px;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 50%,calc(100% - 44px) 100%,0 100%,44px 50%)}
+.flow li+li h3{left:54px}.flow li+li p{padding-left:22px}
+.sendbox{grid-template-columns:1fr 1.35fr;grid-template-areas:"say list" "acts list";gap:22px 56px;padding:36px 40px}.sendbox .signs{grid-area:list;align-content:center}.sendbox .signs{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.sendbox .acts{grid-area:acts}}
+@media(min-width:768px) and (max-width:991px){.arrow-pic h3{font-size:20px}.arrow-pic b{font-size:40px}.mark .fa{font-size:52px;top:20px;right:54px}.sendbox{grid-template-columns:1fr;grid-template-areas:"say" "list" "acts"}}
+.faq a,.section-subheading a{text-decoration:underline}#contact .section-subheading a{color:var(--yellow)}
 @media(min-width:992px){.discs{grid-template-columns:repeat(3,1fr)}.discs.four{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:767px){.hero{min-height:620px}.hero-text{font-size:17px}.hero .btn-xl{padding:14px 22px}.hero .crumbs{bottom:12px;padding:0 12px;font-size:14px}
 .discs{grid-template-columns:1fr 1fr;gap:4px 14px}.discs .service{padding:0;margin-bottom:24px}.discs .fa-stack{width:92px;height:92px;font-size:40px}.discs .service-heading{font-size:19px;margin:20px 0 8px}.discs .service p{font-size:15px;line-height:1.5}}
 .dropdown-divider{height:1px;margin:8px 0;background:#dee2e6}
-.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-bottom:18px}.foot-links a{display:inline-block;padding:10px 0}
 @media(min-width:768px){.split{grid-template-columns:1.15fr 1fr;gap:56px}.jobs{grid-template-columns:1fr 1fr}.rel{grid-template-columns:repeat(3,1fr)}.lead{padding:136px 0 80px}}
 @media(min-width:992px){.jobs{grid-template-columns:repeat(3,1fr)}}
 section#contact{background-image:none}
@@ -188,7 +195,15 @@ section#contact.near{background-image:url(assets/img/map-image.webp)}
 section#contact .form-control::placeholder{color:#5c656d;opacity:1;font-weight:700}
 section#contact .form-control:focus{box-shadow:0 0 0 4px #fed13680}
 .form-note{margin:18px 0 0;color:#ced4da}.form-note a{color:var(--yellow)}
-footer a,footer ul.quicklinks a{color:var(--ink);text-decoration:underline}
+footer{padding:0;text-align:left;background:#fff;border-top:5px solid var(--yellow)}
+.foot{display:grid;gap:34px;padding-top:54px;padding-bottom:40px}.foot h2{font-size:18px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+.foot h2::after{content:"";display:block;width:16px;height:18px;margin-top:10px;background:var(--orange);clip-path:polygon(0 0,100% 50%,0 100%)}
+.foot nav a,.foot h2~a{display:block;width:fit-content;padding:7px 0;color:var(--ink);background:linear-gradient(var(--yellow),var(--yellow)) 0 calc(100% - 5px)/0 3px no-repeat;transition:background-size .25s}
+.foot nav a:hover,.foot h2~a:hover,.foot a[aria-current]{background-size:100% 3px;text-decoration:none;color:var(--ink)}
+.foot small{display:block;font-size:14px;color:#5a6268}.foot h2~p{margin:0;padding:7px 0}.foot-about p{margin:18px 0 20px;max-width:32ch;line-height:1.6}
+.foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding-top:18px;padding-bottom:22px;font-size:15px}.foot-end::before{content:"";flex:0 0 100%;height:1px;margin-bottom:12px;background:#dee2e6}.foot-end a{color:var(--ink);text-decoration:underline;padding:3px 0}
+@media(min-width:576px){.foot{grid-template-columns:1fr 1fr}}@media(min-width:992px){.foot{grid-template-columns:1.5fr 1.2fr 1fr 1fr}}
+@media(max-width:1560px){.foot-end{justify-content:flex-start}}@media(max-width:575px){.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.foot nav h2{grid-column:1/-1}.foot-end{padding-bottom:96px}}
 ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:none}ul.social-buttons li a:hover{color:var(--ink);transform:translateY(-4px)}
 .float{position:fixed;right:16px;bottom:16px;z-index:1020;display:flex;gap:10px}
 .float>*{display:grid;place-items:center;width:56px;height:56px;border:2px solid #fff;border-radius:50%;background:var(--yellow);color:var(--ink);box-shadow:0 3px 14px #0005;transition:transform .2s}
@@ -228,7 +243,7 @@ ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:n
 .lanes.moving a.fill{background:#0a5a66;border-color:#0a5a66}
 .clients a.fill img{background:#0a5a66}
 @media(max-width:767px){.clients .lanes.moving{gap:12px}.lanes.moving li{padding-right:12px}.lanes.moving a{width:172px;height:96px;padding:14px 18px}.lanes.moving a.cap{padding:10px 6px}.lanes.moving a.cap span{font-size:11.5px}}
-.faq{max-width:860px;margin:0 auto}
+.faq{max-width:760px;margin:0 auto}
 .faq details{background:#fff;border-left:4px solid #dee2e6;margin-bottom:12px;transition:border-color .25s}
 .faq details[open],.faq details:hover{border-color:var(--yellow)}
 .faq summary{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:18px 24px;cursor:pointer;list-style:none}
@@ -237,7 +252,7 @@ ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:n
 .faq details[open] summary::after{transform:rotate(90deg)}
 .faq summary:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .faq h3{font-size:19px;line-height:1.35;margin:0}
-.faq p{margin:0;padding:0 24px 22px;max-width:70ch;line-height:1.65}
+.faq p{margin:0;padding:0 24px 22px;line-height:1.65}
 .faq a{color:#a2470f;text-decoration:underline}
 @media(max-width:991px){.inner main>section:first-child{padding-top:120px}}
 @media(max-width:767px){.asks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.asks button{flex:none}}
@@ -349,11 +364,15 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
         <p class="section-subheading text-muted">Three steps, starting with a photo</p>
       </div>
       <ol class="flow">
-        <li><div class="arrow-pic"><img class="" src="assets/img/7th.webp" alt="" width="390" height="300" loading="lazy"><b aria-hidden="true">1</b></div><h3>Tell us about the machine</h3><p>Send a photo and these details on WhatsApp, or tell us by phone:</p><ul class="signs"><li>The PLC make and model, from its front label</li><li>A list of the inputs and outputs</li><li>What the machine should do, step by step</li><li>The existing program or wiring drawing, if you have it</li></ul><p>Not sure about some of them? Send the photo anyway.</p></li>
-        <li><div class="arrow-pic mark"><i class="fa fa-whatsapp" aria-hidden="true"></i><b aria-hidden="true">2</b></div><h3>You get the price</h3><p>We reply with the price for your job. It depends on the type, the size and the condition, so there is no fixed list for repairs and custom work.</p></li>
-        <li><div class="arrow-pic"><img class="" src="assets/img/500.webp" alt="" width="396" height="300" loading="lazy"><b aria-hidden="true">3</b></div><h3>We program it</h3><p>We write the program for your PLC. We can also build the control panel and wire the machine.</p></li>
+        <li><div class="arrow-pic"><img class="" src="assets/img/7th.webp" alt="" width="390" height="300" loading="lazy"><h3><b>1</b>Tell us about the machine</h3></div><p>Send a photo and a few details on WhatsApp, or tell us by phone.</p></li>
+        <li><div class="arrow-pic mark"><i class="fa fa-whatsapp" aria-hidden="true"></i><h3><b>2</b>You get the price</h3></div><p>We reply with the price for your job. It depends on the type, the size and the condition.</p></li>
+        <li><div class="arrow-pic"><img class="" src="assets/img/500.webp" alt="" width="396" height="300" loading="lazy"><h3><b>3</b>We program it</h3></div><p>We write the program for your PLC. We can also build the control panel and wire the machine.</p></li>
       </ol>
-      <p class="text-center"><a class="btn btn-primary btn-xl text-uppercase" href="#contact">Get your price</a></p></div></section>
+      <div class="sendbox">
+        <div><h3>What to send us</h3><p>Not sure about some of these? Send the photo anyway.</p></div>
+        <ul class="signs"><li>The PLC make and model, from its front label</li><li>A list of the inputs and outputs</li><li>What the machine should do, step by step</li><li>The existing program or wiring drawing, if you have it</li></ul>
+        <div class="acts"><a class="btn btn-primary btn-xl text-uppercase" href="https://wa.me/919820629644?text=Hello%20Delta%20Electric%2C%20I%20would%20like%20to%20know%20about%3A%20PLC%20programming" target="_blank" rel="noopener"><i class="fa fa-whatsapp" aria-hidden="true"></i> WhatsApp</a><a class="btn btn-light btn-xl text-uppercase" href="#contact">Use the form</a></div>
+      </div></div></section>
     <section id="portfolio" class="bg-light"><div class="container">
       <div class="text-center">
         <h2 class="text-uppercase section-heading">Drives and panels we supply</h2>
@@ -466,17 +485,20 @@ a[href] *,button *,summary *,label[for] *{cursor:inherit!important}
       </div></form></div></section>
   </main>
   <footer>
-    <div class="container">
-      <nav class="foot-links" aria-label="Services"><a href="/motor-rewinding">Motor rewinding</a><a href="/avr-repair">AVR repair</a><a href="/pcb-repair">PCB repair and manufacturing</a><a href="/control-panels">Control panels</a><a href="/plc-programming" aria-current="page">PLC programming</a><a href="/retail">Products</a></nav>
-      <div class="row align-items-center">
-        <div class="col-md-4"><span class="copyright">Copyright © Delta Electric, Mumbai, India</span></div>
-        <div class="col-md-4"><ul class="list-inline social-buttons">
+    <div class="container foot">
+      <div class="foot-about">
+        <a href="/"><img src="assets/img/logo.svg" alt="Delta Electric, home" width="166" height="50" loading="lazy"></a>
+        <p>Electrical repair, manufacturing and marine spares in Mumbai since 2010.</p>
+        <ul class="list-inline social-buttons">
           <li class="list-inline-item"><a href="tel:+918048087518" aria-label="Call Delta Electric"><i class="fa fa-phone" aria-hidden="true"></i></a></li>
           <li class="list-inline-item"><a href="https://wa.me/919820629644" target="_blank" rel="noopener" aria-label="WhatsApp Delta Electric"><i class="fa fa-whatsapp" aria-hidden="true"></i></a></li>
-        </ul></div>
-        <div class="col-md-4"><ul class="list-inline quicklinks"><li class="list-inline-item"><a href="https://webaon.com" target="_blank" rel="noopener">Designed &amp; Developed by Webaon</a></li></ul></div>
+        </ul>
       </div>
+      <nav aria-label="Services"><h2>Services</h2><a href="/motor-rewinding">Motor rewinding</a><a href="/avr-repair">AVR repair</a><a href="/pcb-repair">PCB repair and manufacturing</a><a href="/control-panels">Control panels</a><a href="/plc-programming" aria-current="page">PLC programming</a></nav>
+      <nav aria-label="Company"><h2>Company</h2><a href="/retail">Products</a><a href="/#about">About us</a><a href="/#team">Our team</a><a href="/#clients">Our clients</a><a href="/#faq">Common questions</a></nav>
+      <div><h2>Contact</h2><a href="tel:+918048087518"><small>Phone</small>080 4808 7518</a><a href="https://wa.me/919820629644" target="_blank" rel="noopener"><small>WhatsApp</small>98206 29644</a><p><small>Location</small>Mumbai, India</p></div>
     </div>
+    <div class="container foot-end"><span>Copyright © Delta Electric, Mumbai, India</span><a href="https://webaon.com" target="_blank" rel="noopener">Designed &amp; Developed by Webaon</a></div>
   </footer>
   <script src="assets/js/anime.min.js" defer></script>
   <script src="assets/js/site.js" defer></script>

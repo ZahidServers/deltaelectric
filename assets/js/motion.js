@@ -160,11 +160,14 @@
   if (canMove) {
     const below = el => el.getBoundingClientRect().top > innerHeight * .95;
     const jobs = new Map();
-    const eye = new IntersectionObserver(list => list.forEach(x => {
-      if (!x.isIntersecting) return;
-      eye.unobserve(x.target);
-      jobs.get(x.target)();
-    }), { rootMargin: '0px 0px -8% 0px' });
+    const run = el => { const job = jobs.get(el); eye.unobserve(el); jobs.delete(el); if (job) job(); };
+    const eye = new IntersectionObserver(list => {
+      const seen = list.filter(x => x.isIntersecting).map(x => x.target);
+      if (!seen.length) return;
+      // A fast scroll can jump past items, so open those above the screen as well
+      [...jobs.keys()].filter(el => el.getBoundingClientRect().bottom < 0).forEach(run);
+      seen.forEach(run);
+    }, { rootMargin: '0px 0px -8% 0px' });
     const when = (el, job) => { jobs.set(el, job); eye.observe(el); };
     const clear = a => a.animatables.forEach(t => ['transform', 'opacity', 'clip-path'].forEach(p => t.target.style.removeProperty(p)));
     const reveal = (els, from, opts = {}) => els.filter(below).forEach((el, i) => {
@@ -223,7 +226,7 @@
     reveal($$('.signs.big li'), { translateX: [-24, 0] }, { gap: 70, per: 5 });
     reveal($$('.arrow-pic'), { translateX: [-70, 0] }, { gap: 170, per: 3, time: 900 });
     reveal($$('.shot'), { clipPath: [shut, open] }, { time: 900, ease: 'easeInOutCubic' });
-    reveal($$('.lanes'), { translateY: [34, 0] });
+    reveal($$('.lanes, .sendbox'), { translateY: [34, 0] });
     reveal($$('.faq details'), { translateY: [30, 0] }, { gap: 70, per: 7 });
     reveal($$('#contact .form-group, #contact .btn-xl, #contact .form-note'), { translateY: [34, 0] }, { gap: 80, per: 6 });
   }
