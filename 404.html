@@ -195,11 +195,11 @@ section#contact .form-control:focus{box-shadow:0 0 0 4px #fed13680}
 .form-note{margin:18px 0 0;color:#ced4da}.form-note a{color:var(--yellow)}
 footer{padding:0;text-align:left;background:#fff;border-top:5px solid var(--yellow)}
 .foot{display:grid;gap:34px;padding-top:54px;padding-bottom:40px}.foot h2{font-size:18px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
-.foot h2::after{content:"";display:block;width:16px;height:18px;margin-top:10px;background:var(--orange);clip-path:polygon(0 0,100% 50%,0 100%)}
+.foot h2{display:flex;align-items:center;gap:9px}.foot h2::after{content:"";width:13px;height:15px;background:var(--orange);clip-path:polygon(0 0,100% 50%,0 100%)}
 .foot nav a,.foot h2~a{display:block;width:fit-content;padding:7px 0;color:var(--ink);background:linear-gradient(var(--yellow),var(--yellow)) 0 calc(100% - 5px)/0 3px no-repeat;transition:background-size .25s}
 .foot nav a:hover,.foot h2~a:hover,.foot a[aria-current]{background-size:100% 3px;text-decoration:none;color:var(--ink)}
 .foot small{display:block;font-size:14px;color:#5a6268}.foot h2~p{margin:0;padding:7px 0}.foot-about p{margin:18px 0 20px;max-width:32ch;line-height:1.6}
-.foot-end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding-top:18px;padding-bottom:22px;font-size:15px}.foot-end::before{content:"";flex:0 0 100%;height:1px;margin-bottom:12px;background:#dee2e6}.foot-end a{color:var(--ink);text-decoration:underline;padding:3px 0}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 30px;padding-top:18px;padding-bottom:22px;font-size:15px}.foot-end::before{content:"";flex:0 0 100%;height:1px;margin-bottom:12px;background:#dee2e6}.foot-end a{color:var(--ink);text-decoration:underline;padding:3px 0}
 @media(min-width:576px){.foot{grid-template-columns:1fr 1fr}}@media(min-width:992px){.foot{grid-template-columns:1.5fr 1.2fr 1fr 1fr}}
 @media(max-width:1560px){.foot-end{justify-content:flex-start}}@media(max-width:575px){.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.foot nav h2{grid-column:1/-1}.foot-end{padding-bottom:96px}}
 ul.social-buttons li a{width:48px;height:48px;line-height:48px;text-decoration:none}ul.social-buttons li a:hover{color:var(--ink);transform:translateY(-4px)}
